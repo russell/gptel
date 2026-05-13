@@ -87,7 +87,9 @@ back to the LLM)."
           (when gptel--system-message `(:system [(:text ,gptel--system-message)]))
           (when gptel-temperature `(:temperature ,gptel-temperature))
           (when (and gptel-use-tools gptel-tools)
-            `(:toolConfig (:toolChoice ,(if (eq gptel-use-tools 'force) '(:any '()) '(:auto '()))
+            `(:toolConfig (:toolChoice ,(if (eq gptel-use-tools 'force)
+                                            `(:any ,(json-new-object))
+                                          `(:auto ,(json-new-object)))
                            :tools ,(gptel--parse-tools backend gptel-tools)))))))
 
     ;; Finally, merge all potential :request-params sources.
